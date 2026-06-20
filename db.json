@@ -1,0 +1,180 @@
+{
+  "users": [
+    { "id": "u1", "name": "Areef ur Rahman", "avatarColor": "#5E6AD2", "initials": "AR" },
+    { "id": "u2", "name": "Sana Tariq", "avatarColor": "#4CB782", "initials": "ST" },
+    { "id": "u3", "name": "Hassan Ali", "avatarColor": "#E2B203", "initials": "HA" },
+    { "id": "u4", "name": "Mehak Noor", "avatarColor": "#EB5757", "initials": "MN" }
+  ],
+
+  "projects": [
+    { "id": "p1", "name": "Mobile App Revamp", "color": "#5E6AD2", "icon": "smartphone" },
+    { "id": "p2", "name": "API Gateway", "color": "#4CB782", "icon": "server" },
+    { "id": "p3", "name": "Design System", "color": "#E2B203", "icon": "layout" }
+  ],
+
+  "issues": [
+    {
+      "id": "ENG-142",
+      "title": "Fix crash on Kanban board when dragging cards quickly",
+      "description": "Users report intermittent crashes when reordering cards rapidly between Backlog and In Progress on lower-end Android devices. Likely a state batching issue.",
+      "status": "in_progress",
+      "priority": "urgent",
+      "projectId": "p1",
+      "assigneeId": "u1",
+      "createdAt": "2026-06-10T09:12:00Z",
+      "updatedAt": "2026-06-18T14:30:00Z",
+      "labels": ["bug", "mobile"],
+      "subtasks": [
+        { "id": "st1", "title": "Reproduce crash with profiler attached", "done": true },
+        { "id": "st2", "title": "Check FlatList key extraction logic", "done": true },
+        { "id": "st3", "title": "Patch state update batching", "done": false },
+        { "id": "st4", "title": "Verify fix on physical Android device", "done": false }
+      ]
+    },
+    {
+      "id": "ENG-138",
+      "title": "Add dark theme tokens for elevated surfaces",
+      "description": "Define a consistent token scale for surface elevation (cards, modals, dropdowns) so contrast stays consistent across the app.",
+      "status": "todo",
+      "priority": "medium",
+      "projectId": "p3",
+      "assigneeId": "u3",
+      "createdAt": "2026-06-08T11:00:00Z",
+      "updatedAt": "2026-06-15T10:00:00Z",
+      "labels": ["design"],
+      "subtasks": [
+        { "id": "st5", "title": "Audit existing hardcoded colors", "done": true },
+        { "id": "st6", "title": "Define elevation scale (0-4)", "done": false }
+      ]
+    },
+    {
+      "id": "ENG-151",
+      "title": "Implement retry logic for failed issue fetches",
+      "description": "When the network call to fetch issues fails, show an inline retry button instead of a blank screen.",
+      "status": "todo",
+      "priority": "high",
+      "projectId": "p2",
+      "assigneeId": "u2",
+      "createdAt": "2026-06-14T08:20:00Z",
+      "updatedAt": "2026-06-17T09:45:00Z",
+      "labels": ["api", "reliability"],
+      "subtasks": [
+        { "id": "st7", "title": "Design retry UI state", "done": false },
+        { "id": "st8", "title": "Wire up exponential backoff", "done": false }
+      ]
+    },
+    {
+      "id": "ENG-129",
+      "title": "Migrate auth tokens to secure storage",
+      "description": "Move away from AsyncStorage for sensitive tokens; use expo-secure-store instead.",
+      "status": "backlog",
+      "priority": "high",
+      "projectId": "p2",
+      "assigneeId": "u4",
+      "createdAt": "2026-06-01T13:00:00Z",
+      "updatedAt": "2026-06-01T13:00:00Z",
+      "labels": ["security"],
+      "subtasks": [
+        { "id": "st9", "title": "Research expo-secure-store API", "done": false }
+      ]
+    },
+    {
+      "id": "ENG-160",
+      "title": "Create empty states for all list screens",
+      "description": "Dashboard, Kanban columns, and Activity Log all need friendly empty states instead of blank space.",
+      "status": "backlog",
+      "priority": "low",
+      "projectId": "p3",
+      "assigneeId": "u1",
+      "createdAt": "2026-06-16T10:00:00Z",
+      "updatedAt": "2026-06-16T10:00:00Z",
+      "labels": ["design", "polish"],
+      "subtasks": []
+    },
+    {
+      "id": "ENG-155",
+      "title": "Optimize FlatList rendering for 1000+ issues",
+      "description": "Large workspaces lag when scrolling the full issue list. Investigate windowSize and getItemLayout.",
+      "status": "in_progress",
+      "priority": "high",
+      "projectId": "p1",
+      "assigneeId": "u3",
+      "createdAt": "2026-06-12T09:00:00Z",
+      "updatedAt": "2026-06-19T08:00:00Z",
+      "labels": ["performance", "mobile"],
+      "subtasks": [
+        { "id": "st10", "title": "Profile current scroll performance", "done": true },
+        { "id": "st11", "title": "Add getItemLayout", "done": false },
+        { "id": "st12", "title": "Test with 2000 mock issues", "done": false }
+      ]
+    },
+    {
+      "id": "ENG-101",
+      "title": "Set up bottom tab navigation",
+      "description": "Initial tab bar with Dashboard, Kanban, Activity, and Settings icons.",
+      "status": "done",
+      "priority": "medium",
+      "projectId": "p1",
+      "assigneeId": "u1",
+      "createdAt": "2026-05-28T09:00:00Z",
+      "updatedAt": "2026-06-02T09:00:00Z",
+      "labels": ["navigation"],
+      "subtasks": [
+        { "id": "st13", "title": "Install React Navigation", "done": true },
+        { "id": "st14", "title": "Configure tab icons", "done": true }
+      ]
+    },
+    {
+      "id": "ENG-147",
+      "title": "Add priority selector to Create Issue form",
+      "description": "Dropdown/segmented control for Urgent, High, Medium, Low, No priority.",
+      "status": "in_progress",
+      "priority": "medium",
+      "projectId": "p1",
+      "assigneeId": "u2",
+      "createdAt": "2026-06-13T09:00:00Z",
+      "updatedAt": "2026-06-18T09:00:00Z",
+      "labels": ["forms"],
+      "subtasks": [
+        { "id": "st15", "title": "Build PrioritySelector component", "done": true },
+        { "id": "st16", "title": "Wire to form state", "done": false }
+      ]
+    },
+    {
+      "id": "ENG-110",
+      "title": "Design empty Backlog column illustration",
+      "description": "Small illustration + copy for when a Kanban column has zero issues.",
+      "status": "done",
+      "priority": "low",
+      "projectId": "p3",
+      "assigneeId": "u4",
+      "createdAt": "2026-06-03T09:00:00Z",
+      "updatedAt": "2026-06-05T09:00:00Z",
+      "labels": ["design"],
+      "subtasks": []
+    },
+    {
+      "id": "ENG-163",
+      "title": "Crash on Settings screen when no avatar set",
+      "description": "Null pointer when user has no avatarColor set and Settings tries to render initials circle.",
+      "status": "todo",
+      "priority": "urgent",
+      "projectId": "p1",
+      "assigneeId": "u3",
+      "createdAt": "2026-06-19T07:00:00Z",
+      "updatedAt": "2026-06-19T07:00:00Z",
+      "labels": ["bug"],
+      "subtasks": []
+    }
+  ],
+
+  "activityLog": [
+    { "id": "a1", "type": "status_change", "issueId": "ENG-101", "issueTitle": "Set up bottom tab navigation", "userId": "u1", "detail": "changed status from In Progress to Done", "timestamp": "2026-06-02T09:00:00Z" },
+    { "id": "a2", "type": "created", "issueId": "ENG-155", "issueTitle": "Optimize FlatList rendering for 1000+ issues", "userId": "u3", "detail": "created this issue", "timestamp": "2026-06-12T09:00:00Z" },
+    { "id": "a3", "type": "priority_change", "issueId": "ENG-142", "issueTitle": "Fix crash on Kanban board when dragging cards quickly", "userId": "u1", "detail": "changed priority from High to Urgent", "timestamp": "2026-06-18T14:30:00Z" },
+    { "id": "a4", "type": "assignee_change", "issueId": "ENG-151", "issueTitle": "Implement retry logic for failed issue fetches", "userId": "u2", "detail": "assigned this issue to Sana Tariq", "timestamp": "2026-06-17T09:45:00Z" },
+    { "id": "a5", "type": "subtask_completed", "issueId": "ENG-155", "issueTitle": "Optimize FlatList rendering for 1000+ issues", "userId": "u3", "detail": "completed subtask 'Profile current scroll performance'", "timestamp": "2026-06-19T08:00:00Z" },
+    { "id": "a6", "type": "created", "issueId": "ENG-163", "issueTitle": "Crash on Settings screen when no avatar set", "userId": "u3", "detail": "created this issue", "timestamp": "2026-06-19T07:00:00Z" },
+    { "id": "a7", "type": "status_change", "issueId": "ENG-110", "issueTitle": "Design empty Backlog column illustration", "userId": "u4", "detail": "changed status from To Do to Done", "timestamp": "2026-06-05T09:00:00Z" }
+  ]
+}
